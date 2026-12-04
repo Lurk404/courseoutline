@@ -273,6 +273,7 @@
 
   .doc .hint,
   .doc button,
+  .doc .add-weeks,
   .doc .radio-row,
   .doc .chrome-legend,
   .doc .chrome-label,
@@ -314,8 +315,7 @@
   /* The boxes. Single-line boxes are a fill-in line; boxes of several lines
      a dashed frame. Both stay #595959, 7:1 on white, so the edge that marks
      the control clears 3:1 (SC 1.4.11). The tint says "write here" and is a
-     second signal, never the only one. Placeholder text is #595959 too:
-     6.6:1 on the tint, and italic so it does not read as a filled-in answer. */
+     second signal, never the only one. */
   .doc input[type="text"],
   .doc input[type="number"],
   .doc input[type="tel"],
@@ -337,7 +337,6 @@
     background: #f5f7fa;
   }
   .doc .rich-editor p, .doc .rich-editor ul, .doc .rich-editor ol { margin: 0 0 1em; }
-  .doc ::placeholder { color: #595959; font-style: italic; font-weight: normal; opacity: 1; }
 
   /* "Label: box" on one line, as "Label: value" sits in the syllabus. The box
      takes the rest of the line and drops beneath the label when there is no
@@ -354,6 +353,8 @@
   /* The unit word is the choice: bold like a label, sized to its text. */
   .doc .unit-pick { font-weight: bold; white-space: nowrap; }
   .doc .unit-pick select { font-weight: bold; width: auto; padding-right: 0.15rem; }
+  .doc .add-weeks label { margin: 0; }
+  .doc .add-weeks select { width: auto; }
   .doc .doc-line.stat > input { flex: 0 1 6rem; }
 
   /* Credits and hours close together, as the export sets them: half the
@@ -514,8 +515,8 @@
 <details id="lookupDetails" hidden="">
 <summary>Start from your last syllabus</summary>
 <p class="hint">Loading replaces everything in the form.</p>
-<p class="field"><label for="lookupCode">Course code and number</label> <input type="text" id="lookupCode" autocomplete="off" placeholder="e.g. ENGL 1123"></p>
-<p class="field"><label for="lookupEmail">Your email</label> <input type="email" id="lookupEmail" autocomplete="email" placeholder="name@langara.ca"></p>
+<p class="field"><label for="lookupCode">Course code and number</label> <input type="text" id="lookupCode" autocomplete="off"></p>
+<p class="field"><label for="lookupEmail">Your email</label> <input type="email" id="lookupEmail" autocomplete="email"></p>
 <p class="actions"><button type="button" id="lookupBtn">Load last syllabus</button> <span id="lookupStatus" role="status"></span></p>
 </details>
 <!-- The form is laid out as the syllabus it makes: the same headings, in the
@@ -534,11 +535,11 @@
 <!-- Two boxes rather than one, so the code can be checked and used to find
      this course's earlier syllabi. The document still opens with both
      together, as F1003 3.2(a) asks. -->
-<p class="field doc-title-code"><label class="chrome-label" for="courseCode">Course code and number</label> <input type="text" id="courseCode" autocomplete="off" aria-required="true" placeholder="ENGL 1123"></p>
-<p class="field doc-title-name"><label class="chrome-label" for="courseTitle">Course title</label> <input type="text" id="courseTitle" aria-required="true" placeholder="Literature and Composition"></p>
+<p class="field doc-title-code"><label class="chrome-label" for="courseCode">Course code and number</label> <input type="text" id="courseCode" autocomplete="off" aria-required="true"></p>
+<p class="field doc-title-name"><label class="chrome-label" for="courseTitle">Course title</label> <input type="text" id="courseTitle" aria-required="true"></p>
 </fieldset>
 
-<p class="field doc-line" id="courseSectionWrap"><label for="courseSection">Section:</label> <input type="text" id="courseSection" autocomplete="off" aria-required="true" placeholder="001"></p>
+<p class="field doc-line" id="courseSectionWrap"><label for="courseSection">Section:</label> <input type="text" id="courseSection" autocomplete="off" aria-required="true"></p>
 
 <!-- The line reads as it will in the syllabus, "Credits: 3", with the word
      itself the choice between Credits and CEUs (F1003 3.2(b): credits/CEUs
@@ -547,13 +548,13 @@
 <p class="field doc-line stat" id="creditLine"><span class="unit-pick"><label class="visually-hidden" for="creditUnitSelect">Credits or CEUs</label><select id="creditUnitSelect">
 <option value="credits">Credits</option>
 <option value="ceus">CEUs</option>
-</select>:</span> <label class="visually-hidden" for="credits">Credits</label><input type="number" id="credits" step="0.5" min="0" aria-required="true" placeholder="3"> <label class="visually-hidden" for="ceus">CEUs</label><input type="number" id="ceus" step="0.1" min="0" aria-required="true" placeholder="3.5" hidden=""></p>
+</select>:</span> <label class="visually-hidden" for="credits">Credits</label><input type="number" id="credits" step="0.5" min="0" aria-required="true"> <label class="visually-hidden" for="ceus">CEUs</label><input type="number" id="ceus" step="0.1" min="0" aria-required="true" hidden=""></p>
 
 <fieldset class="doc-group"><legend class="chrome-legend">Contact hours (at least one)</legend>
 <p class="hint">Enter <strong>hours per week</strong>. Continuing Studies courses may enter <strong>hours for the whole course</strong> instead, but then every box needs whole-course hours, because they are added together for the total. A box left blank or set to <code>0</code> is left out of the syllabus.</p>
-<p class="field doc-line stat"><label for="lectureHours">Lecture hours:</label> <input type="number" id="lectureHours" step="0.5" min="0" placeholder="3"></p>
-<p class="field doc-line stat"><label for="labHours">Lab hours:</label> <input type="number" id="labHours" step="0.5" min="0" placeholder="2"></p>
-<p class="field doc-line stat"><label for="seminarHours">Seminar hours:</label> <input type="number" id="seminarHours" step="0.5" min="0" placeholder="0"></p>
+<p class="field doc-line stat"><label for="lectureHours">Lecture hours:</label> <input type="number" id="lectureHours" step="0.5" min="0"></p>
+<p class="field doc-line stat"><label for="labHours">Lab hours:</label> <input type="number" id="labHours" step="0.5" min="0"></p>
+<p class="field doc-line stat"><label for="seminarHours">Seminar hours:</label> <input type="number" id="seminarHours" step="0.5" min="0"></p>
 <p class="hint stat-total" id="hoursTotal">Total hours: not yet entered</p>
 <!-- The visible total updates on every keystroke, which is what a sighted
      author wants and what a screen reader user does not: a live region tied
@@ -562,7 +563,7 @@
 <span class="visually-hidden" id="hoursAnnounce" role="status"></span>
 </fieldset>
 
-<p class="field doc-line" id="yearSemesterWrap"><label for="yearSemester">Year and semester:</label> <input type="text" id="yearSemester" aria-required="true" placeholder="Fall 2026"></p>
+<p class="field doc-line" id="yearSemesterWrap"><label for="yearSemester">Year and semester:</label> <input type="text" id="yearSemester" aria-required="true"></p>
 <p class="field doc-line"><label for="mode">Course format:</label> <select id="mode" aria-required="true">
 <option value="">Choose one</option>
 <option value="In-person">In-person</option>
@@ -575,7 +576,7 @@
 <div class="radio-row"><input type="radio" name="req" id="reqNo" value="no" checked="checked"> <label for="reqNo">No</label></div>
 <div class="radio-row"><input type="radio" name="req" id="reqYes" value="yes"> <label for="reqYes">Yes</label></div>
 </div>
-<p class="field doc-line" id="reqWrap" hidden=""><label for="reqDetail">Pre/corequisites:</label> <input type="text" id="reqDetail" aria-required="true" placeholder="Prerequisite: ENGL 1123 or equivalent."></p>
+<p class="field doc-line" id="reqWrap" hidden=""><label for="reqDetail">Pre/corequisites:</label> <input type="text" id="reqDetail" aria-required="true"></p>
 <!-- What the syllabus says when No is chosen, so the line is never missing. -->
 <p class="doc-line" id="reqNone"><strong>Pre/corequisites:</strong> None</p>
 </fieldset>
@@ -591,14 +592,14 @@
 </fieldset>
 <template id="instructorTemplate">
 <div class="instructor-block" role="group">
-<p class="field instructor-name"><label class="chrome-label" data-stem="instructorName">Instructor name</label> <input type="text" data-stem="instructorName" aria-required="true" placeholder="Instructor name"></p>
+<p class="field instructor-name"><label class="chrome-label" data-stem="instructorName">Instructor name</label> <input type="text" data-stem="instructorName" aria-required="true"></p>
 <!-- Office beside Office hours, Phone beside Email: the pairing the export's
      grid uses. -->
 <div class="doc-grid">
-<p class="field doc-line"><label data-stem="instructorOffice">Office:</label> <input type="text" data-stem="instructorOffice" aria-required="true" placeholder="A322b"></p>
-<p class="field doc-line"><label data-stem="instructorOfficeHours">Office hours:</label> <input type="text" data-stem="instructorOfficeHours" aria-required="true" placeholder="Tuesdays 13:00-15:00, or by appointment"></p>
-<p class="field doc-line"><label data-stem="instructorPhone">Phone <span class="opt">(optional)</span>:</label> <input type="tel" data-stem="instructorPhone" placeholder="604 323 5511"></p>
-<p class="field doc-line"><label data-stem="instructorEmail">Email:</label> <input type="email" data-stem="instructorEmail" aria-required="true" placeholder="name@langara.ca"></p>
+<p class="field doc-line"><label data-stem="instructorOffice">Office:</label> <input type="text" data-stem="instructorOffice" aria-required="true"></p>
+<p class="field doc-line"><label data-stem="instructorOfficeHours">Office hours:</label> <input type="text" data-stem="instructorOfficeHours" aria-required="true"></p>
+<p class="field doc-line"><label data-stem="instructorPhone">Phone <span class="opt">(optional)</span>:</label> <input type="tel" data-stem="instructorPhone"></p>
+<p class="field doc-line"><label data-stem="instructorEmail">Email:</label> <input type="email" data-stem="instructorEmail" aria-required="true"></p>
 </div>
 <p class="instructor-remove"><button type="button" class="removeInstructor">Remove<span class="visually-hidden"></span></button></p>
 </div>
@@ -644,7 +645,20 @@
 <tbody id="scheduleBody"></tbody>
 </table>
 </div>
-<p><button type="button" id="addWeekBtn">Add week</button></p>
+<!-- Builder ink, like the buttons: none of this reaches the syllabus. The
+     button says how many weeks it will add, so it reads as one action. -->
+<p class="actions add-weeks"><label for="addWeekCount">Weeks to add</label> <select id="addWeekCount">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+</select> <button type="button" id="addWeekBtn">Add 1 week</button></p>
 </fieldset>
 
 <fieldset class="doc-section"><legend><h2>Assessment and grading</h2></legend>
@@ -749,7 +763,7 @@
      whole group stays hidden. -->
 <fieldset id="emailCopies" hidden=""><legend>Submit and email copies</legend>
 <p>Submitting saves this syllabus to the syllabus list and emails a copy to <strong id="emailEcho">the instructor email addresses in the form</strong> and to your department contact.</p>
-<p class="field"><label for="deptContact">Department contact email</label> <span class="hint" id="deptContactHint">The person who collects syllabi for your department, such as the chair or department assistant.</span> <input type="email" id="deptContact" autocomplete="off" aria-describedby="deptContactHint" placeholder="name@langara.ca"></p>
+<p class="field"><label for="deptContact">Department contact email</label> <span class="hint" id="deptContactHint">The person who collects syllabi for your department, such as the chair or department assistant.</span> <input type="email" id="deptContact" autocomplete="off" aria-describedby="deptContactHint"></p>
 <p class="actions"><button type="button" id="submitBtn">Submit syllabus</button> <span id="submitStatus" role="status"></span></p>
 </fieldset>
 <!-- "Show" rather than "Click to see": the summary is operated by keyboard
@@ -829,9 +843,6 @@ var FIPPA_NOTE = "Note: This course may use an electronic (online) instructional
   "personal information could be stored on servers located outside of Canada and may be accessed by " +
   "U.S. authorities, subject to federal laws. Where possible, you may log in with an email pseudonym " +
   "as long as you provide the pseudonym to me so I can identify you when reviewing your class work.";
-
-/* PLACEHOLDER \u2014 replace with the wording approved by the College. */
-var DISCLAIMER = "This syllabus is subject to change. Confirm the current version before relying on it.";
 
 /* The territorial acknowledgement carried in the footer of Langara's Course
    Outline template, reproduced character for character. Written as escapes
@@ -1765,7 +1776,6 @@ function supportSection() {
 function versioningSection(dateText) {
   var body = [];
   body.push("<p><strong>Effective date:</strong> " + esc(dateText) + "</p>");
-  body.push("<p>" + esc(DISCLAIMER) + "</p>");
   if (safeUrl(ARCHIVE_URL)) {
     body.push("<p>" + link(ARCHIVE_URL, ARCHIVE_LABEL) + "</p>");
   }
@@ -2553,6 +2563,17 @@ function removeScheduleRow(tr) {
   var target = next ? next.querySelector(".removeWeek") : document.getElementById("addWeekBtn");
   if (target) target.focus();
   setStatus("Week removed.");
+}
+
+/* How many weeks the Add button will add, from the box beside it. */
+function addWeekCount() {
+  var n = parseInt(document.getElementById("addWeekCount").value, 10);
+  return n > 0 ? n : 1;
+}
+
+function syncAddWeekBtn() {
+  var n = addWeekCount();
+  document.getElementById("addWeekBtn").textContent = "Add " + n + (n === 1 ? " week" : " weeks");
 }
 
 function renumberScheduleRows() {
@@ -3446,7 +3467,7 @@ function buildRichEditor(id) {
   var urlWrap = richEl("div", { "class": "field" });
   urlWrap.appendChild(richEl("label", { "for": id + "LinkUrl" }, "Link address"));
   urlWrap.appendChild(document.createTextNode(" "));
-  var urlInput = richEl("input", { type: "url", id: id + "LinkUrl", autocomplete: "off", placeholder: "https://" });
+  var urlInput = richEl("input", { type: "url", id: id + "LinkUrl", autocomplete: "off" });
   urlWrap.appendChild(urlInput);
   var panelActions = richEl("div", { "class": "actions" });
   var applyBtn = richEl("button", { type: "button" }, "Apply link");
@@ -5158,6 +5179,8 @@ function clearForm() {
   padRows("assessBody", 3, function () { addAssessRow("", "", ""); });
   padRows("scheduleBody", 3, function (n) { addScheduleRow([String(n + 1), "", ""]); });
   fitScheduleBoxes();
+  document.getElementById("addWeekCount").value = "1";
+  syncAddWeekBtn();
 
   /* applyRecord asked for a write; there is nothing to keep. */
   if (draftTimer) {
@@ -5335,12 +5358,25 @@ function init() {
     setStatus("Instructor added.");
   });
 
+  /* input as well as change: some browsers report an arrow-key choice in a
+     closed list only as input, and the button should keep up either way. */
+  var weekCount = document.getElementById("addWeekCount");
+  weekCount.addEventListener("change", syncAddWeekBtn);
+  weekCount.addEventListener("input", syncAddWeekBtn);
+
+  /* Focus goes to the Topic box of the first week added, where typing
+     starts; the rest follow it in order. */
   document.getElementById("addWeekBtn").addEventListener("click", function () {
     var body = document.getElementById("scheduleBody");
-    var tr = addScheduleRow([String(body.rows.length + 1), "", ""]);
-    var second = tr.querySelectorAll("input, textarea")[1];
+    var n = addWeekCount();
+    var first = null;
+    for (var i = 0; i < n; i++) {
+      var tr = addScheduleRow([String(body.rows.length + 1), "", ""]);
+      if (!first) first = tr;
+    }
+    var second = first.querySelectorAll("input, textarea")[1];
     if (second) second.focus();
-    setStatus("Week added.");
+    setStatus(n === 1 ? "Week added." : n + " weeks added.");
   });
 
   document.getElementById("overrideBtn").addEventListener("click", overrideWarnings);
